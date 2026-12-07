@@ -1,0 +1,12 @@
+<div class="calc">
+  <h1>Calculadora</h1>
+  <div class="display">
+    <div class="op">{{ operacion() }}</div>
+    <div class="valor">{{ pantalla() }}</div>
+  </div>
+  <div class="teclado">
+    @for (t of teclas; track t) {
+      <button (click)="pulsar(t)" [class.oper]="'÷×-+='.includes(t)" [class.clear]="t === 'C'">{{ t }}</button>
+    }
+  </div>
+</div>
